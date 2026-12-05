@@ -56,10 +56,15 @@ h1{font:800 clamp(40px,7.2vw,92px)/1.02 Sora,sans-serif;letter-spacing:-.035em;m
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
 .btn.red{background:var(--ink);color:var(--bg)}
-.proof{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:22px;font-size:15px;color:var(--mut)}
-.proof #pc{font-weight:600;color:var(--ink)}
-.names{display:flex;flex-wrap:wrap;gap:6px 16px}
-.names span{font:800 15px Sora,sans-serif;color:var(--ink);opacity:.7;white-space:nowrap}
+.proof{margin-top:26px}
+.proof #pc{margin:0 0 10px;font-size:14px;font-weight:600;color:var(--mut)}
+.marq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:marq 40s linear infinite}
+.marq:hover .track{animation-play-state:paused}
+.lg{flex:none;height:68px;width:150px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;padding:8px 12px}
+.lg img{width:100%;height:50px;object-fit:contain;display:block}
+@keyframes marq{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.track{flex-wrap:wrap;width:auto}.track .dup{display:none}}
 /* services */
 .svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
 .sv{border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;background:var(--card)}
@@ -136,7 +141,8 @@ h2{font:800 clamp(28px,3.6vw,44px)/1.05 Sora,sans-serif;letter-spacing:-.03em;ma
 .chip{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:40px;font:600 14px Inter;cursor:pointer}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .vid{text-decoration:none;display:block;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;cursor:pointer}
-.vid[hidden]{display:none}
+.vid[hidden],.vids[hidden]{display:none}
+.chip span{opacity:.6;font-weight:500;margin-left:2px}
 .th{aspect-ratio:16/9;border-radius:10px;position:relative;overflow:hidden;background:#111}
 .th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .th img.tall{object-position:center 25%}
@@ -201,7 +207,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 </div>
 <nav class="pg"><div class="wrap">
   <a class="logo" href="#top" aria-label="Aztra Studio in collaboration with Ulense">Aztra Studio<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"/></svg><span class="co"><b>×</b> ULENSE</span></a>
-  <a class="l" href="#work">Work</a><a class="l" href="#services">Services</a><a class="l" href="#brands">Clients</a><a class="l" href="#about">About</a>
+  <a class="l" href="#work">Work</a><a class="l" href="#services">Services</a><a class="l" href="#about">About</a>
   <a class="btn" href="https://wa.me/2349157508668?text=Hi%20Alkhayr%2C%20I%27d%20like%20a%20quote%20for%20a%20video." target="_blank" rel="noopener">Get a quote</a>
 </div></nav>
 
@@ -209,9 +215,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
   <h1>Motion graphics and video edits that make your brand look big</h1>
   <p class="lede">Aztra Studio, in collaboration with Ulense. Logo animations, product and app promos, event films and social reels, led by Alkhayr Adeyemi.</p>
   <div class="row"><a class="btn red" href="https://wa.me/2349157508668?text=Hi%20Alkhayr%2C%20I%27d%20like%20a%20quote%20for%20a%20video." target="_blank" rel="noopener">Chat on WhatsApp</a><a class="btn ghost" href="#work">See the work</a></div>
-  <div class="proof"><span id="pc"></span><div class="names" id="names"></div></div>
+  <div class="proof"><p id="pc">Brands I've worked with</p><div class="marq" id="marq"><div class="track" id="track"></div></div></div>
   <div class="tl" id="tl" aria-label="Editing timeline illustration">
-    <div class="mon"><video src="v/vrede-v2.mp4" poster="v/vrede-v2.jpg" muted autoplay loop playsinline></video><span class="rec">Showreel</span><small>Vrede app launch</small></div>
+    <div class="mon"><video src="v/showreel.mp4" poster="v/showreel.jpg" muted autoplay loop playsinline></video><span class="rec">Showreel</span><small>14 projects in 37 seconds</small></div>
     <div class="trk"><span>V2</span><div class="lane">
       <div class="clip" style="left:18%;width:14%;background:var(--yel)">Title</div>
       <div class="clip" style="left:58%;width:20%;background:#b9a6ff">B-roll</div></div></div>
@@ -271,15 +277,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
       <div class="body"><div><div class="in">
         <h2>What I can make for your brand</h2>
         <div class="svc" id="svc"></div>
-      </div></div></div></div>
-    </section>
-
-    <section class="frame wide" id="brands">
-      <button class="tab" aria-expanded="false">Clients</button>
-      <div class="box"><div class="closed-hint"><span>Clients and collaborators</span><span>＋</span></div>
-      <div class="body"><div><div class="in">
-        <h2>Brands I've worked with</h2>
-        <div class="brands" id="brandlist"></div>
       </div></div></div></div>
     </section>
 
@@ -353,7 +350,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const kinds=[...new Set(VIDEOS.map(v=>v.k))];
 const vids=document.getElementById('vids');
 const card=(v,i)=>`<button type="button" class="vid" data-i="${i}" data-k="${esc(v.k)}"><div class="th"><img src="v/${esc(v.f)}.jpg" alt="" loading="lazy"${v.tall&&!v.p?' class="tall"':''}${v.p?` style="object-position:${esc(v.p)}"`:''}><video muted loop playsinline preload="none"></video><i>${esc(v.d)}</i>${v.tall?'<u>Vertical</u>':''}</div><h3>${esc(v.t)}</h3><p>${esc(v.c)}</p></button>`;
-vids.innerHTML=kinds.map(k=>`<h3 class="grp">${esc(k)}</h3><div class="vids">${VIDEOS.map((v,i)=>v.k===k?card(v,i):'').join('')}</div>`).join('');
+vids.innerHTML=`<div class="fil" role="tablist" aria-label="Video categories">${kinds.map((k,i)=>`<button type="button" class="chip${i?'':' on'}" role="tab" aria-selected="${i?'false':'true'}" data-k="${esc(k)}">${esc(k)} <span>${VIDEOS.filter(v=>v.k===k).length}</span></button>`).join('')}</div>`+
+  kinds.map((k,i)=>`<div class="vids" role="tabpanel" data-k="${esc(k)}"${i?' hidden':''}>${VIDEOS.map((v,j)=>v.k===k?card(v,j):'').join('')}</div>`).join('');
+vids.querySelector('.fil').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+  vids.querySelectorAll('.chip').forEach(c=>{const on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-selected',on)});
+  vids.querySelectorAll('.vids').forEach(p=>p.hidden=p.dataset.k!==b.dataset.k)});
 // hover preview on devices with a mouse
 if(matchMedia('(hover:hover)').matches)vids.querySelectorAll('.vid').forEach(el=>{
   const pv=el.querySelector('video'),v=VIDEOS[el.dataset.i];
@@ -366,9 +367,8 @@ const closeLb=()=>{lv.pause();lv.removeAttribute('src');lv.load();lb.hidden=true
 vids.addEventListener('click',e=>{const b=e.target.closest('.vid');if(b)openLb(VIDEOS[b.dataset.i])});
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.x'))closeLb()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
-document.getElementById('brandlist').innerHTML=BRANDS.map(b=>`<div class="brand" style="background:${b.b}"><img src="img/brands/${b.i}.jpg" alt="${esc(b.n)}" loading="lazy"></div>`).join('');
-document.getElementById('pc').textContent='Brands we have worked with include';
-document.getElementById('names').innerHTML=BRANDS.slice(0,5).map(b=>`<span>${esc(b.n)}</span>`).join('');
+const lg=(b,dup)=>`<div class="lg${dup?' dup':''}" style="background:${b.b}"${dup?' aria-hidden="true"':''}><img src="img/brands/${b.i}.jpg" alt="${dup?'':esc(b.n)}"></div>`;
+document.getElementById('track').innerHTML=BRANDS.map(b=>lg(b,0)).join('')+BRANDS.map(b=>lg(b,1)).join('');
 document.getElementById('svc').innerHTML=SERVICES.map(s=>`<div class="sv"><i style="background:${s.c}${s.c==='#ffc21a'?';color:#121212':''}">${s.i}</i><h3>${esc(s.t)}</h3><p>${esc(s.p)}</p><ul>${s.l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi Alkhayr, I\'d like a quote for: '+s.t)}">Get a quote</a></div>`).join('');
 const fab=document.getElementById('fab'),ctc=document.getElementById('contact');
 const showFab=()=>{const r=ctc.getBoundingClientRect();fab.classList.toggle('on',scrollY>innerHeight*.8&&!(r.top<innerHeight&&r.bottom>0))};
