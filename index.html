@@ -136,7 +136,10 @@ h2{font:800 clamp(28px,3.6vw,44px)/1.05 Sora,sans-serif;letter-spacing:-.03em;ma
 .facts span{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:500}
 .grp{font:800 22px/1.2 Sora,sans-serif;letter-spacing:-.02em;margin:28px 0 14px;padding-top:18px;border-top:1px solid var(--line)}
 .grp:first-child{margin-top:4px;padding-top:0;border-top:0}
-.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--min,250px)),1fr));gap:20px}
+.vids .th{aspect-ratio:var(--ar,16/9)}
+.vids.fit .th img,.vids.fit .th video{object-fit:contain}
+@media(max-width:600px){.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.vids[data-k="Promos and event films"]{grid-template-columns:minmax(0,1fr)}.vid h3{font-size:15px}}
 .fil{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
 .chip{border:1.5px solid var(--line);background:none;color:var(--ink);border-radius:99px;padding:8px 16px;min-height:40px;font:600 14px Inter;cursor:pointer}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -306,24 +309,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
 <script>
 {
 // f = file name in v/, k = kind for the filter, tall = vertical video
+const GROUPS=[
+  {k:"Promos and event films",ar:"16/9",min:280},
+  {k:"Reels",ar:"9/16",min:190},
+  {k:"Social posts",ar:"1/1",min:230},
+  {k:"Logo animations",ar:"1/1",min:190,fit:"contain"}
+];
 const VIDEOS=[
-  {f:"vrede-v2",t:"Vrede app launch",c:"Vrede · product motion graphics",k:"Motion graphics",d:"0:40"},
-  {f:"ummah-square",t:"Ummah Square promo",c:"Ummah Square · app promo",k:"Motion graphics",d:"0:26",tall:1},
-  {f:"1003",t:"Meet our judge: Dr Ibrahim Shittu",c:"NGM Conference 5.0 · speaker reveal",k:"Motion graphics",d:"1:31"},
-  {f:"naj-logo",t:"NAJ Aura Couture logo write-out",c:"NAJ Aura Couture · logo animation",k:"Logo animation",d:"0:04"},
-  {f:"nuurul-logo",t:"Nuurul Quran Institute logo reveal",c:"Nuurul Quran Institute · logo animation",k:"Logo animation",d:"0:05",tall:1,p:"center 40%"},
-  {f:"rtf-logo",t:"Ramadan Trade Fair logo reveal",c:"Ramadan Trade Fair · logo animation",k:"Logo animation",d:"0:05"},
-  {f:"vrede-logo",t:"Vrede logo build",c:"Vrede · logo animation",k:"Logo animation",d:"0:04"},
-  {f:"a-logo",t:"Monogram logo reveal",c:"Logo animation",k:"Logo animation",d:"0:04"},
-  {f:"rtf-kids",t:"Ramadan Trade Fair kids' corner",c:"Ramadan Trade Fair · animated promo",k:"Motion graphics",d:"0:10"},
-  {f:"zakat-day30",t:"Charity reminder series: day 30",c:"ZakatChain · Ramadan motion post",k:"Motion graphics",d:"0:37"},
-  {f:"cif-led",t:"Welcome loop for the LED screen",c:"Campus Interactive Forum · event motion graphics",k:"Events",d:"0:10"},
-  {f:"mssn-snippet",t:"Vacation course snippet",c:"MSSN Lagos · social motion graphic",k:"Motion graphics",d:"0:04"},
-  {f:"tweet",t:"Animated tweet testimonials",c:"Social motion graphic",k:"Motion graphics",d:"0:05"},
-  {f:"1010",t:"NGM Conference 5.0 highlights",c:"NGM Conference 5.0 · event film",k:"Events",d:"0:58"},
-  {f:"ngm-walk-with-me",t:"Walk with me at NGM 5.0",c:"NGM Conference 5.0 · reel",k:"Reels",d:"1:06",tall:1},
-  {f:"ngm-review-meeting",t:"NGM 5.0 review meeting",c:"NGM Conference 5.0 · reel",k:"Reels",d:"1:01",tall:1},
-  {f:"0930-copy",t:"Independence Day celebration",c:"Lego Consult · reel",k:"Reels",d:"1:30",tall:1}
+  {f:"vrede-v2",t:"Vrede app launch",c:"Vrede · product motion graphics",k:"Promos and event films",d:"0:40"},
+  {f:"1003",t:"Meet our judge: Dr Ibrahim Shittu",c:"NGM Conference 5.0 · speaker reveal",k:"Promos and event films",d:"1:31"},
+  {f:"rtf-kids",t:"Ramadan Trade Fair kids' corner",c:"Ramadan Trade Fair · animated promo",k:"Promos and event films",d:"0:10"},
+  {f:"1010",t:"NGM Conference 5.0 highlights",c:"NGM Conference 5.0 · event film",k:"Promos and event films",d:"0:58"},
+  {f:"cif-led",t:"Welcome loop for the LED screen",c:"Campus Interactive Forum · event screen",k:"Promos and event films",d:"0:10"},
+  {f:"ummah-square",t:"Ummah Square promo",c:"Ummah Square · app promo",k:"Reels",d:"0:26",tall:1},
+  {f:"ngm-walk-with-me",t:"Walk with me at NGM 5.0",c:"NGM Conference 5.0",k:"Reels",d:"1:06",tall:1},
+  {f:"ngm-review-meeting",t:"NGM 5.0 review meeting",c:"NGM Conference 5.0",k:"Reels",d:"1:01",tall:1},
+  {f:"0930-copy",t:"Independence Day celebration",c:"Lego Consult",k:"Reels",d:"1:30",tall:1},
+  {f:"zakat-day30",t:"Charity reminder series: day 30",c:"ZakatChain · Ramadan post",k:"Social posts",d:"0:37"},
+  {f:"mssn-snippet",t:"Vacation course snippet",c:"MSSN Lagos · quote post",k:"Social posts",d:"0:04"},
+  {f:"tweet",t:"Animated tweet testimonials",c:"Social motion graphic",k:"Social posts",d:"0:05"},
+  {f:"naj-logo",t:"NAJ Aura Couture",c:"Logo write-out",k:"Logo animations",d:"0:04",b:"#f4f0e5"},
+  {f:"nuurul-logo",t:"Nuurul Quran Institute",c:"Logo reveal",k:"Logo animations",d:"0:05",b:"#fdf2d2",tall:1},
+  {f:"rtf-logo",t:"Ramadan Trade Fair",c:"Logo reveal",k:"Logo animations",d:"0:05",b:"#f6f5f3"},
+  {f:"vrede-logo",t:"Vrede",c:"Logo build",k:"Logo animations",d:"0:04",b:"#ffffff"},
+  {f:"a-logo",t:"Monogram",c:"Logo reveal",k:"Logo animations",d:"0:04",b:"#403d34"}
 ];
 // Add your WhatsApp number here in international form, e.g. "2348012345678"
 const WHATSAPP="2349157508668";
@@ -347,11 +356,11 @@ const BRANDS=[
   {n:"Campus Interactive Forum",i:"cif",b:"#06000a"}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const kinds=[...new Set(VIDEOS.map(v=>v.k))];
+const kinds=GROUPS.map(g=>g.k);
 const vids=document.getElementById('vids');
-const card=(v,i)=>`<button type="button" class="vid" data-i="${i}" data-k="${esc(v.k)}"><div class="th"><img src="v/${esc(v.f)}.jpg" alt="" loading="lazy"${v.tall&&!v.p?' class="tall"':''}${v.p?` style="object-position:${esc(v.p)}"`:''}><video muted loop playsinline preload="none"></video><i>${esc(v.d)}</i>${v.tall?'<u>Vertical</u>':''}</div><h3>${esc(v.t)}</h3><p>${esc(v.c)}</p></button>`;
+const card=(v,i)=>`<button type="button" class="vid" data-i="${i}" data-k="${esc(v.k)}"><div class="th"${v.b?` style="background:${esc(v.b)}"`:''}><img src="v/${esc(v.f)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><i>${esc(v.d)}</i></div><h3>${esc(v.t)}</h3><p>${esc(v.c)}</p></button>`;
 vids.innerHTML=`<div class="fil" role="tablist" aria-label="Video categories">${kinds.map((k,i)=>`<button type="button" class="chip${i?'':' on'}" role="tab" aria-selected="${i?'false':'true'}" data-k="${esc(k)}">${esc(k)} <span>${VIDEOS.filter(v=>v.k===k).length}</span></button>`).join('')}</div>`+
-  kinds.map((k,i)=>`<div class="vids" role="tabpanel" data-k="${esc(k)}"${i?' hidden':''}>${VIDEOS.map((v,j)=>v.k===k?card(v,j):'').join('')}</div>`).join('');
+  GROUPS.map((g,i)=>`<div class="vids${g.fit?' fit':''}" role="tabpanel" data-k="${esc(g.k)}" style="--ar:${g.ar};--min:${g.min}px"${i?' hidden':''}>${VIDEOS.map((v,j)=>v.k===g.k?card(v,j):'').join('')}</div>`).join('');
 vids.querySelector('.fil').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
   vids.querySelectorAll('.chip').forEach(c=>{const on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-selected',on)});
   vids.querySelectorAll('.vids').forEach(p=>p.hidden=p.dataset.k!==b.dataset.k)});
