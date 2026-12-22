@@ -358,20 +358,31 @@ const BRANDS=[
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const kinds=GROUPS.map(g=>g.k);
 const vids=document.getElementById('vids');
-const card=(v,i)=>`<button type="button" class="vid" data-i="${i}" data-k="${esc(v.k)}"><div class="th"${v.b?` style="background:${esc(v.b)}"`:''}><img src="v/${esc(v.f)}.jpg" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><i>${esc(v.d)}</i></div><h3>${esc(v.t)}</h3><p>${esc(v.c)}</p></button>`;
-vids.innerHTML=`<div class="fil" role="tablist" aria-label="Video categories">${kinds.map((k,i)=>`<button type="button" class="chip${i?'':' on'}" role="tab" aria-selected="${i?'false':'true'}" data-k="${esc(k)}">${esc(k)} <span>${VIDEOS.filter(v=>v.k===k).length}</span></button>`).join('')}</div>`+
-  GROUPS.map((g,i)=>`<div class="vids${g.fit?' fit':''}" role="tabpanel" data-k="${esc(g.k)}" style="--ar:${g.ar};--min:${g.min}px"${i?' hidden':''}>${VIDEOS.map((v,j)=>v.k===g.k?card(v,j):'').join('')}</div>`).join('');
-vids.querySelector('.fil').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;
+const vsrc=v=>v.src||`v/${v.f}.mp4`,vpos=v=>v.poster||`v/${v.f}.jpg`;
+const card=(v,i)=>`<button type="button" class="vid" data-i="${i}" data-k="${esc(v.k)}"><div class="th"${v.b?` style="background:${esc(v.b)}"`:''}><img src="${esc(vpos(v))}" alt="" loading="lazy"><video muted loop playsinline preload="none"></video><i>${esc(v.d||'')}</i></div><h3>${esc(v.t)}</h3><p>${esc(v.c||'')}</p></button>`;
+let tab=kinds[0];
+function renderVids(){
+  vids.innerHTML=`<div class="fil" role="tablist" aria-label="Video categories">${kinds.map(k=>`<button type="button" class="chip${k===tab?' on':''}" role="tab" aria-selected="${k===tab}" data-k="${esc(k)}">${esc(k)} <span>${VIDEOS.filter(v=>v.k===k).length}</span></button>`).join('')}</div>`+
+    GROUPS.map(g=>`<div class="vids${g.fit?' fit':''}" role="tabpanel" data-k="${esc(g.k)}" style="--ar:${g.ar};--min:${g.min}px"${g.k===tab?'':' hidden'}>${VIDEOS.map((v,j)=>v.k===g.k?card(v,j):'').join('')}</div>`).join('');
+  // hover preview on devices with a mouse
+  if(matchMedia('(hover:hover)').matches)vids.querySelectorAll('.vid').forEach(el=>{
+    const pv=el.querySelector('video'),v=VIDEOS[el.dataset.i];
+    el.addEventListener('mouseenter',()=>{if(!pv.src)pv.src=vsrc(v);pv.currentTime=0;pv.play().then(()=>el.classList.add('pv')).catch(()=>{})});
+    el.addEventListener('mouseleave',()=>{pv.pause();el.classList.remove('pv')})});
+}
+vids.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;tab=b.dataset.k;
   vids.querySelectorAll('.chip').forEach(c=>{const on=c===b;c.classList.toggle('on',on);c.setAttribute('aria-selected',on)});
-  vids.querySelectorAll('.vids').forEach(p=>p.hidden=p.dataset.k!==b.dataset.k)});
-// hover preview on devices with a mouse
-if(matchMedia('(hover:hover)').matches)vids.querySelectorAll('.vid').forEach(el=>{
-  const pv=el.querySelector('video'),v=VIDEOS[el.dataset.i];
-  el.addEventListener('mouseenter',()=>{if(!pv.src)pv.src=`v/${v.f}.mp4`;pv.currentTime=0;pv.play().then(()=>el.classList.add('pv')).catch(()=>{})});
-  el.addEventListener('mouseleave',()=>{pv.pause();el.classList.remove('pv')})});
+  vids.querySelectorAll('.vids').forEach(p=>p.hidden=p.dataset.k!==tab)});
+renderVids();
+// videos added from the admin page live in Vercel Blob; newest first in their group
+fetch('/api/videos').then(r=>r.ok?r.json():[]).then(list=>{
+  if(!Array.isArray(list)||!list.length)return;
+  const ok=list.filter(v=>v&&v.src&&kinds.includes(v.k)).map(v=>({src:String(v.src),poster:v.poster?String(v.poster):'',t:String(v.t||'Untitled'),c:String(v.c||''),k:v.k,d:String(v.d||''),tall:!!v.tall}));
+  VIDEOS.unshift(...ok.reverse());renderVids();
+}).catch(()=>{});
 // player
 const lb=document.getElementById('lb'),lv=lb.querySelector('video');
-const openLb=v=>{lv.src=`v/${v.f}.mp4`;lv.poster=`v/${v.f}.jpg`;lb.classList.toggle('tall',!!v.tall);lb.querySelector('h3').textContent=v.t;lb.querySelector('p').textContent=v.c;lb.hidden=false;lv.play().catch(()=>{});lb.querySelector('.x').focus()};
+const openLb=v=>{lv.src=vsrc(v);lv.poster=vpos(v);lb.classList.toggle('tall',!!v.tall);lb.querySelector('h3').textContent=v.t;lb.querySelector('p').textContent=v.c;lb.hidden=false;lv.play().catch(()=>{});lb.querySelector('.x').focus()};
 const closeLb=()=>{lv.pause();lv.removeAttribute('src');lv.load();lb.hidden=true};
 vids.addEventListener('click',e=>{const b=e.target.closest('.vid');if(b)openLb(VIDEOS[b.dataset.i])});
 lb.addEventListener('click',e=>{if(e.target===lb||e.target.closest('.x'))closeLb()});
