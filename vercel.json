@@ -13,17 +13,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/ulense",
-      "destination": "https://ulense.vercel.app/",
-      "permanent": false
-    },
-    {
-      "source": "/ulense/:path*",
-      "destination": "https://ulense.vercel.app/",
-      "permanent": false
-    }
   ]
 }
