@@ -1,5 +1,29 @@
 {
   "headers": [
-    { "source": "/admin.html", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }, { "key": "Cache-Control", "value": "no-store" }] }
+    {
+      "source": "/admin.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/ulense",
+      "destination": "https://ulense.vercel.app/",
+      "permanent": false
+    },
+    {
+      "source": "/ulense/:path*",
+      "destination": "https://ulense.vercel.app/",
+      "permanent": false
+    }
   ]
 }
